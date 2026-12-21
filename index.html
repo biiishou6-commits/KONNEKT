@@ -157,6 +157,10 @@
   </nav>
 
   <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('sw.js').catch(() => {});
+    }
+
     function filterServices() {
       const query = document.getElementById("serviceSearch").value.toLowerCase().trim();
       const items = document.querySelectorAll("#servicesGrid .service-item");
