@@ -1,0 +1,17 @@
+{
+  "name": "KONNEKT - Artisans en Tunisie",
+  "short_name": "KONNEKT",
+  "description": "Trouvez les meilleurs artisans et professionnels près de chez vous en Tunisie.",
+  "start_url": "index.html",
+  "display": "standalone",
+  "background_color": "#0f294a",
+  "theme_color": "#0f294a",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "https://cdn-icons-png.flaticon.com/512/1067/1067566.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <script>
+    if (localStorage.getItem("konnekt_admin") !== "ok") {
+      window.location.href = "login.html";
+    }
+  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#0f294a">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="manifest" href="manifest.json">
+  <title>KONNEKT - Artisans en Tunisie</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <a href="index.html" class="brand">
+      <span style="background: rgba(255, 255, 255, 0.16); color: #fff; width: 38px; height: 38px; border-radius: 10px; display: inline-flex; align-items: center; justify-content: center;">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+          <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+        </svg>
+      </span>
+      <h1>KONNEKT</h1>
+    </a>
+    <button class="btn-client" onclick="logout()">Déconnexion</button>
+  </header>
+
+  <!-- Bannière principale -->
+  <section class="hero">
+    <h2>Trouvez le bon artisan près de chez vous</h2>
+    <p>Plombiers, électriciens, mécaniciens et experts vérifiés partout en Tunisie.</p>
+    <div class="hero-search">
+      <input type="text" id="serviceSearch" placeholder="Rechercher (ex: Plombier, سبّاك)...">
+      <button type="button" onclick="filterServices()">🔍</button>
+    </div>
+  </section>
+
+  <div class="container">
+
+    <!-- Colonne gauche (Desktop) -->
+    <aside class="desktop-only">
+      <div class="card">
+        <h2>🚗 Service auto</h2>
+        <p style="color: var(--text-muted); font-size: 0.92rem;">Entretien, réparation mécanique et dépannage rapide pour votre véhicule.</p>
+      </div>
+
+      <div class="sidebar">
+        <h2>Espace Partenaire</h2>
+        <a href="profil.html">👤 Mon profil</a>
+        <a href="index.html">📊 Tableau de bord</a>
+      </div>
+    </aside>
+
+    <!-- Zone centrale -->
+    <main class="main-content">
+      <div class="card">
+        <h2>Nos services</h2>
+        <p style="color: var(--text-muted); margin-bottom: 14px; font-size: 0.9rem;">
+          Appuyez sur un service pour voir les professionnels disponibles.
+        </p>
+        <div class="services" id="servicesGrid">
+          <a href="service.html?s=Plombier" class="service-item">
+            <span class="icon">🔧</span>
+            <span>Plombier</span>
+            <small>سبّاك</small>
+          </a>
+          <a href="service.html?s=Électricien" class="service-item">
+            <span class="icon">⚡</span>
+            <span>Électricien</span>
+            <small>كهربائي</small>
+          </a>
+          <a href="service.html?s=Peintre" class="service-item">
+            <span class="icon">🎨</span>
+            <span>Peintre</span>
+            <small>دهّان</small>
+          </a>
+          <a href="service.html?s=Menuisier" class="service-item">
+            <span class="icon">🪚</span>
+            <span>Menuisier</span>
+            <small>نجّار</small>
+          </a>
+          <a href="service.html?s=Mécanicien" class="service-item">
+            <span class="icon">🚗</span>
+            <span>Mécanicien</span>
+            <small>ميكانيكي</small>
+          </a>
+          <a href="service.html?s=Maçon" class="service-item">
+            <span class="icon">🧱</span>
+            <span>Maçon</span>
+            <small>بنّاء</small>
+          </a>
+          <a href="service.html?s=Climatisation" class="service-item">
+            <span class="icon">❄️</span>
+            <span>Climatisation</span>
+            <small>تكييف وتبريد</small>
+          </a>
+          <a href="service.html?s=Nettoyage" class="service-item">
+            <span class="icon">🧹</span>
+            <span>Nettoyage</span>
+            <small>تنظيف</small>
+          </a>
+          <a href="service.html?s=Maintenance%20informatique" class="service-item">
+            <span class="icon">💻</span>
+            <span>Informatique</span>
+            <small>صيانة إعلامية</small>
+          </a>
+        </div>
+      </div>
+    </main>
+
+    <!-- Colonne droite -->
+    <aside>
+      <div class="card">
+        <h2>Devenir Partenaire</h2>
+        <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 12px;">
+          Vous êtes un professionnel ? Publiez votre profil et vos tarifs gratuitement.
+        </p>
+        <button class="btn btn-full" onclick="window.location.href='login.html'">Créer un compte</button>
+      </div>
+    </aside>
+
+  </div>
+
+  <!-- Pied de page -->
+  <footer>
+    <div class="social">
+      <a href="https://www.facebook.com" target="_blank">Facebook</a>
+      <a href="https://www.whatsapp.com" target="_blank">WhatsApp</a>
+    </div>
+    <div class="contact-pill">📧 contact@konnekt.com</div>
+    <p style="font-size: 0.82rem; color: #cbd5e1; margin-top: 6px;">© 2026 KONNEKT - Tous droits réservés</p>
+  </footer>
+
+  <!-- Barre de navigation mobile (تظهر كان على التليفون) -->
+  <nav class="mobile-nav">
+    <a href="index.html" class="active">
+      <span class="nav-icon">🏠</span>
+      <span>Accueil</span>
+    </a>
+    <a href="#servicesGrid" onclick="document.getElementById('serviceSearch').focus()">
+      <span class="nav-icon">🔍</span>
+      <span>Services</span>
+    </a>
+    <a href="profil.html">
+      <span class="nav-icon">👤</span>
+      <span>Mon Profil</span>
+    </a>
+    <button type="button" onclick="logout()">
+      <span class="nav-icon">🚪</span>
+      <span>Quitter</span>
+    </button>
+  </nav>
+
+  <script>
+    function filterServices() {
+      const query = document.getElementById("serviceSearch").value.toLowerCase().trim();
+      const items = document.querySelectorAll("#servicesGrid .service-item");
+      items.forEach(item => {
+        const text = item.textContent.toLowerCase();
+        item.style.display = text.includes(query) ? "flex" : "none";
+      });
+    }
+
+    document.getElementById("serviceSearch").addEventListener("input", filterServices);
+
+    function logout() {
+      localStorage.removeItem("konnekt_admin");
+      localStorage.removeItem("konnekt_role");
+      localStorage.removeItem("konnekt_username");
+      window.location.href = "login.html";
+    }
+  </script>
+
+</body>
+</html>

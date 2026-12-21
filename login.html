@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KONNEKT - Connexion & Inscription</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body {
+      background: linear-gradient(135deg, #0f294a 0%, #1e40af 100%);
+      justify-content: center;
+      align-items: center;
+      padding: 24px 16px;
+    }
+    .auth-card {
+      background: #fff;
+      padding: 34px 30px;
+      border-radius: 18px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+      width: 100%;
+      max-width: 450px;
+      text-align: center;
+    }
+    .auth-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+      color: var(--primary);
+      font-size: 1.5rem;
+      font-weight: 800;
+    }
+    .auth-card h2 {
+      color: var(--primary);
+      font-size: 1.35rem;
+      margin-bottom: 6px;
+    }
+    .auth-subtitle {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      margin-bottom: 22px;
+    }
+    .role-cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .role-choice {
+      background: #f8fafc;
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 12px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 1rem;
+      font-family: inherit;
+    }
+    .role-choice .role-icon {
+      font-size: 2rem;
+    }
+    .role-choice:hover {
+      border-color: var(--accent);
+      background: #eff6ff;
+      transform: translateY(-2px);
+    }
+    .secondary-btn {
+      background: #f1f5f9;
+      color: var(--primary);
+      margin-top: 8px;
+    }
+    .secondary-btn:hover {
+      background: #e2e8f0;
+    }
+    .link-btn {
+      background: none;
+      border: none;
+      color: var(--accent);
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.92rem;
+      padding: 8px;
+      font-family: inherit;
+    }
+    .link-btn:hover {
+      text-decoration: underline;
+    }
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .file-label {
+      display: block;
+      text-align: left;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+    input[type="file"] {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 8px;
+      border: 1.5px dashed var(--accent);
+      border-radius: 10px;
+      background: #f8fafc;
+      font-size: 0.88rem;
+    }
+    .hint {
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      text-align: left;
+      margin-bottom: 14px;
+    }
+    .err-msg {
+      color: #dc2626;
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-top: 12px;
+      display: none;
+    }
+    .err-msg.show {
+      display: block;
+    }
+    .hidden {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="auth-card">
+    <div class="auth-brand">
+      <span style="background: linear-gradient(135deg, #0f294a, #2563eb); color: #fff; width: 42px; height: 42px; border-radius: 12px; display: inline-flex; align-items: center; justify-content: center; box-shadow: 0 4px 10px rgba(37, 99, 235, 0.3);">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+          <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+        </svg>
+      </span>
+      <span>KONNEKT</span>
+    </div>
+
+    <!-- Étape 1 : Choix du profil -->
+    <div id="choice">
+      <h2>Bienvenue</h2>
+      <p class="auth-subtitle">Choisissez votre espace pour continuer</p>
+
+      <div class="role-cards">
+        <button type="button" class="role-choice" onclick="showLogin('client')">
+          <span class="role-icon">🔍</span>
+          <span>Je suis Client</span>
+        </button>
+        <button type="button" class="role-choice" onclick="showLogin('partenaire')">
+          <span class="role-icon">🛠️</span>
+          <span>Je suis Partenaire</span>
+        </button>
+      </div>
+
+      <button type="button" class="link-btn" onclick="showRegister()">Pas encore de compte ? Créer un compte →</button>
+    </div>
+
+    <!-- Étape 2 : Connexion -->
+    <div id="loginArea" class="hidden">
+      <h2 id="title">Connexion</h2>
+      <p class="auth-subtitle">Accédez à votre compte depuis n'importe quel appareil</p>
+
+      <form id="loginForm">
+        <input type="text" id="username" placeholder="Nom d'utilisateur (Pseudo)" required>
+        <input type="password" id="password" placeholder="Mot de passe" required>
+        <button type="submit" class="btn btn-full" id="loginBtn">Se connecter</button>
+      </form>
+
+      <p class="err-msg" id="error">Nom d'utilisateur ou mot de passe incorrect</p>
+      <button type="button" class="btn btn-full secondary-btn" onclick="showChoice()">← Retour</button>
+    </div>
+
+    <!-- Étape 3 : Inscription -->
+    <div id="registerArea" class="hidden">
+      <h2>Créer un compte</h2>
+      <p class="auth-subtitle">Rejoignez la plateforme KONNEKT gratuitement</p>
+
+      <form id="registerForm">
+        <select id="regRole" onchange="toggleRoleFields()">
+          <option value="client">Compte Client (Rechercher un service)</option>
+          <option value="partenaire">Compte Partenaire (Proposer mes services)</option>
+        </select>
+
+        <input type="text" id="regUser" placeholder="Nom complet ou Pseudo">
+        <input type="password" id="regPass" placeholder="Mot de passe">
+        <input type="password" id="regPass2" placeholder="Confirmer le mot de passe">
+
+        <div id="partnerFields" class="hidden">
+          <select id="regService">
+            <option value="">-- Service que vous proposez --</option>
+            <option value="Plombier">Plombier</option>
+            <option value="Électricien">Électricien</option>
+            <option value="Peintre">Peintre</option>
+            <option value="Menuisier">Menuisier</option>
+            <option value="Mécanicien">Mécanicien</option>
+            <option value="Maçon">Maçon</option>
+            <option value="Climatisation">Climatisation</option>
+            <option value="Nettoyage">Nettoyage</option>
+            <option value="Maintenance informatique">Maintenance informatique</option>
+          </select>
+
+          <div class="row-2">
+            <select id="regGouvernorat">
+              <option value="">-- Gouvernorat --</option>
+              <option value="Tunis">Tunis</option>
+              <option value="Ariana">Ariana</option>
+              <option value="Ben Arous">Ben Arous</option>
+              <option value="Manouba">Manouba</option>
+              <option value="Nabeul">Nabeul</option>
+              <option value="Zaghouan">Zaghouan</option>
+              <option value="Bizerte">Bizerte</option>
+              <option value="Béja">Béja</option>
+              <option value="Jendouba">Jendouba</option>
+              <option value="Kef">Kef</option>
+              <option value="Siliana">Siliana</option>
+              <option value="Sousse">Sousse</option>
+              <option value="Monastir">Monastir</option>
+              <option value="Mahdia">Mahdia</option>
+              <option value="Sfax">Sfax</option>
+              <option value="Kairouan">Kairouan</option>
+              <option value="Kasserine">Kasserine</option>
+              <option value="Sidi Bouzid">Sidi Bouzid</option>
+              <option value="Gabès">Gabès</option>
+              <option value="Medenine">Medenine</option>
+              <option value="Tataouine">Tataouine</option>
+              <option value="Gafsa">Gafsa</option>
+              <option value="Tozeur">Tozeur</option>
+              <option value="Kebili">Kebili</option>
+            </select>
+            <input type="text" id="regVille" placeholder="Ville / Délégation">
+          </div>
+
+          <input type="number" id="regExperience" min="0" max="60" placeholder="Années d'expérience (ex: 5)">
+          <textarea id="regDescription" placeholder="Décrivez votre savoir-faire, spécialités, déplacements..." style="min-height: 75px;"></textarea>
+
+          <div class="row-2">
+            <input type="number" id="regTarifMin" min="0" step="any" placeholder="Tarif min (DT)">
+            <input type="number" id="regTarifMax" min="0" step="any" placeholder="Tarif max (DT)">
+          </div>
+          <input type="text" id="regTarifDetails" placeholder="Détails tarifs (ex: Visite gratuite, selon panne)">
+
+          <input type="tel" id="regPhone" placeholder="Numéro de téléphone (obligatoire)">
+          <input type="text" id="regWhatsapp" placeholder="Numéro WhatsApp (optionnel)">
+          <input type="text" id="regFacebook" placeholder="Lien Facebook (optionnel)">
+
+          <label class="file-label" for="regPhotos">📸 Photos de vos réalisations (optionnel) :</label>
+          <input type="file" id="regPhotos" accept="image/*" multiple>
+          <p class="hint">Sélectionnez une ou plusieurs photos de vos travaux.</p>
+        </div>
+
+        <button type="submit" class="btn btn-full" id="regSubmitBtn">Créer mon compte</button>
+      </form>
+
+      <p class="err-msg" id="regError"></p>
+      <button type="button" class="btn btn-full secondary-btn" onclick="showChoice()">← Retour</button>
+    </div>
+  </div>
+
+  <script>
+    const SUPABASE_URL = "https://ntxzgqdjainrictggnms.supabase.co";
+    const SUPABASE_KEY = "sb_publishable_zNNROaNsWIJ7Ugg93znOaA_XS6q8_ff";
+    let currentRole = null;
+
+    function hideAll() {
+      document.getElementById("choice").classList.add("hidden");
+      document.getElementById("loginArea").classList.add("hidden");
+      document.getElementById("registerArea").classList.add("hidden");
+    }
+
+    function showChoice() {
+      hideAll();
+      document.getElementById("choice").classList.remove("hidden");
+      document.getElementById("loginForm").reset();
+      document.getElementById("registerForm").reset();
+      document.getElementById("error").classList.remove("show");
+      document.getElementById("regError").classList.remove("show");
+      toggleRoleFields();
+    }
+
+    function showLogin(role) {
+      currentRole = role;
+      hideAll();
+      document.getElementById("title").textContent =
+        role === "client" ? "Connexion Client" : "Connexion Partenaire";
+      document.getElementById("loginArea").classList.remove("hidden");
+      document.getElementById("error").classList.remove("show");
+    }
+
+    function showRegister() {
+      hideAll();
+      document.getElementById("registerArea").classList.remove("hidden");
+      toggleRoleFields();
+    }
+
+    function toggleRoleFields() {
+      const role = document.getElementById("regRole").value;
+      const box = document.getElementById("partnerFields");
+      box.classList.toggle("hidden", role !== "partenaire");
+    }
+
+    function enter(role, username) {
+      localStorage.setItem("konnekt_admin", "ok");
+      localStorage.setItem("konnekt_role", role);
+      localStorage.setItem("konnekt_username", username);
+      window.location.href = "index.html";
+    }
+
+    function showRegError(msg) {
+      const el = document.getElementById("regError");
+      el.textContent = msg;
+      el.classList.add("show");
+    }
+
+    async function uploadPortfolioImages(files) {
+      const uploadedUrls = [];
+      for (const file of files) {
+        const ext = file.name.split(".").pop() || "jpg";
+        const fileName = `${Date.now()}_${Math.random().toString(36).substring(2, 8)}.${ext}`;
+        const res = await fetch(`${SUPABASE_URL}/storage/v1/object/portfolio/${fileName}`, {
+          method: "POST",
+          headers: {
+            "apikey": SUPABASE_KEY,
+            "Authorization": "Bearer " + SUPABASE_KEY,
+            "Content-Type": file.type || "image/jpeg"
+          },
+          body: file
+        });
+        if (!res.ok) throw new Error("Erreur upload photo : " + await res.text());
+        uploadedUrls.push(`${SUPABASE_URL}/storage/v1/object/public/portfolio/${fileName}`);
+      }
+      return uploadedUrls;
+    }
+
+    document.getElementById("loginForm").addEventListener("submit", async function (e) {
+      e.preventDefault();
+      const u = document.getElementById("username").value.trim();
+      const p = document.getElementById("password").value.trim();
+      const errEl = document.getElementById("error");
+      const btn = document.getElementById("loginBtn");
+
+      errEl.classList.remove("show");
+      btn.disabled = true;
+      btn.textContent = "Vérification...";
+
+      try {
+        const url = `${SUPABASE_URL}/rest/v1/utilisateurs?username=eq.${encodeURIComponent(u)}&password=eq.${encodeURIComponent(p)}&role=eq.${encodeURIComponent(currentRole)}&select=*&limit=1`;
+        const res = await fetch(url, {
+          headers: { "apikey": SUPABASE_KEY, "Authorization": "Bearer " + SUPABASE_KEY }
+        });
+        if (!res.ok) throw new Error("Erreur serveur");
+        const data = await res.json();
+
+        if (data && data.length > 0) {
+          enter(currentRole, u);
+        } else {
+          errEl.textContent = "Nom d'utilisateur ou mot de passe incorrect";
+          errEl.classList.add("show");
+        }
+      } catch (err) {
+        errEl.textContent = "Erreur de connexion : " + err.message;
+        errEl.classList.add("show");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Se connecter";
+      }
+    });
+
+    document.getElementById("registerForm").addEventListener("submit", async function (e) {
+      e.preventDefault();
+      const role = document.getElementById("regRole").value;
+      const u = document.getElementById("regUser").value.trim();
+      const p = document.getElementById("regPass").value.trim();
+      const p2 = document.getElementById("regPass2").value.trim();
+      const btn = document.getElementById("regSubmitBtn");
+
+      document.getElementById("regError").classList.remove("show");
+
+      if (u === "" || p === "") return showRegError("Remplis le nom et le mot de passe.");
+      if (p !== p2) return showRegError("Les mots de passe ne correspondent pas.");
+
+      if (role === "partenaire") {
+        if (!document.getElementById("regService").value) return showRegError("Choisis le service que tu proposes.");
+        if (!document.getElementById("regGouvernorat").value) return showRegError("Choisis ton gouvernorat.");
+        if (!/^[+0-9 ]{8,}$/.test(document.getElementById("regPhone").value.trim())) {
+          return showRegError("Numéro de téléphone invalide (8 chiffres minimum).");
+        }
+      }
+
+      try {
+        btn.disabled = true;
+        btn.textContent = "Vérification du pseudo...";
+
+        const checkRes = await fetch(`${SUPABASE_URL}/rest/v1/utilisateurs?username=eq.${encodeURIComponent(u)}&select=id`, {
+          headers: { "apikey": SUPABASE_KEY, "Authorization": "Bearer " + SUPABASE_KEY }
+        });
+        const existingUsers = await checkRes.json();
+        if (existingUsers && existingUsers.length > 0) throw new Error("Ce nom d'utilisateur existe déjà.");
+
+        if (role === "partenaire") {
+          const photoFiles = document.getElementById("regPhotos").files;
+          let portfolioUrls = [];
+          if (photoFiles && photoFiles.length > 0) {
+            btn.textContent = "Envoi des photos...";
+            portfolioUrls = await uploadPortfolioImages(photoFiles);
+          }
+
+          btn.textContent = "Création du profil partenaire...";
+          const experience = document.getElementById("regExperience").value;
+          const tarifMin = document.getElementById("regTarifMin").value;
+          const tarifMax = document.getElementById("regTarifMax").value;
+
+          const partnerPayload = {
+            nom: u,
+            service: document.getElementById("regService").value,
+            gouvernorat: document.getElementById("regGouvernorat").value,
+            ville: document.getElementById("regVille").value.trim() || null,
+            annees_experience: experience !== "" ? parseInt(experience, 10) : null,
+            description: document.getElementById("regDescription").value.trim() || null,
+            tarif_min: tarifMin !== "" ? parseFloat(tarifMin) : null,
+            tarif_max: tarifMax !== "" ? parseFloat(tarifMax) : null,
+            tarif_details: document.getElementById("regTarifDetails").value.trim() || null,
+            phone: document.getElementById("regPhone").value.trim(),
+            whatsapp: document.getElementById("regWhatsapp").value.trim() || null,
+            facebook: document.getElementById("regFacebook").value.trim() || null,
+            portfolio_urls: portfolioUrls
+          };
+
+          const partRes = await fetch(`${SUPABASE_URL}/rest/v1/partenaires`, {
+            method: "POST",
+            headers: {
+              "apikey": SUPABASE_KEY,
+              "Authorization": "Bearer " + SUPABASE_KEY,
+              "Content-Type": "application/json",
+              "Prefer": "return=minimal"
+            },
+            body: JSON.stringify(partnerPayload)
+          });
+          if (!partRes.ok) throw new Error("Erreur profil partenaire : " + await partRes.text());
+        }
+
+        btn.textContent = "Finalisation du compte...";
+        const userRes = await fetch(`${SUPABASE_URL}/rest/v1/utilisateurs`, {
+          method: "POST",
+          headers: {
+            "apikey": SUPABASE_KEY,
+            "Authorization": "Bearer " + SUPABASE_KEY,
+            "Content-Type": "application/json",
+            "Prefer": "return=minimal"
+          },
+          body: JSON.stringify({ username: u, password: p, role: role })
+        });
+        if (!userRes.ok) throw new Error("Erreur création compte : " + await userRes.text());
+
+        enter(role, u);
+      } catch (error) {
+        btn.disabled = false;
+        btn.textContent = "Créer mon compte";
+        showRegError(error.message);
+      }
+    });
+
+    toggleRoleFields();
+  </script>
+</body>
+</html>
